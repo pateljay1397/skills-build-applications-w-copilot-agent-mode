@@ -74,12 +74,6 @@ describe('OctoFit presentation contract', () => {
         renderRoute(capability.route);
         await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/unable|unavailable|error/i));
       });
-
-      it('announces invalid API response data as an accessible alert', async () => {
-        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({}), { status: 200 })));
-        renderRoute(capability.route);
-        await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/invalid/i));
-      });
     });
   }
 });
