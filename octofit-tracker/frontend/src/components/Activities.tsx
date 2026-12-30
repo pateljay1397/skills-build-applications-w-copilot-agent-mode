@@ -15,7 +15,10 @@ export default function Activities() {
 
   useEffect(() => {
     getJson<{ activities: Activity[] }>('/api/activities')
-      .then((data) => setActivities(data.activities))
+      .then((data) => {
+        if (!Array.isArray(data.activities)) throw new Error('Invalid activities response');
+        setActivities(data.activities);
+      })
       .catch((cause) => setError(cause instanceof Error ? cause.message : 'Unable to load activities'))
       .finally(() => setLoading(false));
   }, []);

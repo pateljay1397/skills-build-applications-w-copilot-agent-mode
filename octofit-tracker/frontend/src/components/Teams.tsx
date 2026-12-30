@@ -15,7 +15,10 @@ export default function Teams() {
 
   useEffect(() => {
     getJson<{ teams: Team[] }>('/api/teams')
-      .then((data) => setTeams(data.teams))
+      .then((data) => {
+        if (!Array.isArray(data.teams)) throw new Error('Invalid teams response');
+        setTeams(data.teams);
+      })
       .catch((cause) => setError(cause instanceof Error ? cause.message : 'Unable to load teams'))
       .finally(() => setLoading(false));
   }, []);
