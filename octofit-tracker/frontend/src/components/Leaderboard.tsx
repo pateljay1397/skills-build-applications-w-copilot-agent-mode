@@ -15,7 +15,10 @@ export default function Leaderboard() {
 
   useEffect(() => {
     getJson<{ leaderboard: Ranking[] }>('/api/leaderboard')
-      .then((data) => setRankings(data.leaderboard))
+      .then((data) => {
+        if (!Array.isArray(data.leaderboard)) throw new Error('Invalid leaderboard response');
+        setRankings(data.leaderboard);
+      })
       .catch((cause) => setError(cause instanceof Error ? cause.message : 'Unable to load leaderboard'))
       .finally(() => setLoading(false));
   }, []);

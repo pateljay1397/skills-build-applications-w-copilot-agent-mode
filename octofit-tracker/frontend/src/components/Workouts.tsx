@@ -15,7 +15,10 @@ export default function Workouts() {
   useEffect(() => {
     const email = encodeURIComponent('mona@example.com');
     getJson<{ suggestions: Workout[] }>(`/api/workouts/suggestions/${email}`)
-      .then((data) => setSuggestions(data.suggestions))
+      .then((data) => {
+        if (!Array.isArray(data.suggestions)) throw new Error('Invalid workout suggestions response');
+        setSuggestions(data.suggestions);
+      })
       .catch((cause) => setError(cause instanceof Error ? cause.message : 'Unable to load workout suggestions'))
       .finally(() => setLoading(false));
   }, []);
